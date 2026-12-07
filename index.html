@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Fake Degree Detection
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================
+     NAVBAR
+======================================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        🎓
+
+        <span>
+            Fake Degree Detection
+        </span>
+
+    </div>
+
+    <div class="nav-status">
+
+        <span class="status-dot"></span>
+
+        AI System Online
+
+    </div>
+
+</nav>
+
+
+
+<!-- ======================================
+     HERO
+======================================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            AI-POWERED DOCUMENT ANALYSIS
+        </div>
+
+        <h1>
+
+            Verify Your
+
+            <span>
+                Certificate
+            </span>
+
+        </h1>
+
+        <p>
+
+            Upload a certificate image and let our
+            AI-based system analyze its visual
+            characteristics and extracted text.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ======================================
+     MAIN CONTAINER
+======================================= -->
+
+<main class="container">
+
+
+    <!-- ==================================
+         UPLOAD CARD
+    =================================== -->
+
+    <section class="card upload-card">
+
+        <h2>
+            Certificate Analysis
+        </h2>
+
+        <p class="subtitle">
+
+            Upload a clear certificate image
+            for analysis.
+
+        </p>
+
+
+        <div
+            class="upload-area"
+            id="uploadArea"
+        >
+
+            <div class="upload-icon">
+                📄
+            </div>
+
+            <h3>
+                Upload Certificate
+            </h3>
+
+            <p>
+                Drag & drop your image here
+            </p>
+
+            <span>
+                or
+            </span>
+
+            <label
+                for="certificateInput"
+                class="browse-button"
+            >
+                Browse File
+            </label>
+
+            <input
+                type="file"
+                id="certificateInput"
+                accept=".jpg,.jpeg,.png"
+                hidden
+            >
+
+            <p class="file-types">
+                JPG, JPEG or PNG
+            </p>
+
+        </div>
+
+
+        <!-- IMAGE PREVIEW -->
+
+        <div
+            id="previewContainer"
+            class="preview-container hidden"
+        >
+
+            <img
+                id="previewImage"
+                src=""
+                alt="Certificate Preview"
+            >
+
+            <div class="file-name"
+                 id="fileName">
+            </div>
+
+        </div>
+
+
+        <!-- ANALYZE BUTTON -->
+
+        <button
+            id="analyzeButton"
+            class="analyze-button"
+            disabled
+        >
+
+            🔍 Analyze Certificate
+
+        </button>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="loading hidden"
+        >
+
+            <div class="spinner"></div>
+
+            <p>
+                AI is analyzing the certificate...
+            </p>
+
+            <small>
+                OCR and image analysis may take a few moments.
+            </small>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================
+         RESULT CARD
+    =================================== -->
+
+    <section
+        id="resultSection"
+        class="card result-card hidden"
+    >
+
+        <div class="result-header">
+
+            <div>
+
+                <p class="result-label">
+                    AI PREDICTION
+                </p>
+
+                <h2 id="resultText">
+                    GENUINE
+                </h2>
+
+            </div>
+
+
+            <div
+                id="resultIcon"
+                class="result-icon"
+            >
+                ✓
+            </div>
+
+        </div>
+
+
+        <div class="result-grid">
+
+
+            <!-- CONFIDENCE -->
+
+            <div class="result-box">
+
+                <span>
+                    Model Confidence
+                </span>
+
+                <strong id="confidence">
+                    0%
+                </strong>
+
+                <div class="progress">
+
+                    <div
+                        id="confidenceBar"
+                        class="progress-bar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK -->
+
+            <div class="result-box">
+
+                <span>
+                    Risk Level
+                </span>
+
+                <strong id="risk">
+                    LOW
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================
+         OCR CARD
+    =================================== -->
+
+    <section
+        id="ocrSection"
+        class="card hidden"
+    >
+
+        <h2>
+            OCR Analysis
+        </h2>
+
+        <p class="subtitle">
+            Information extracted from the certificate.
+        </p>
+
+
+        <div class="stats-grid">
+
+
+            <div class="stat">
+
+                <span class="stat-icon">
+                    🔤
+                </span>
+
+                <div>
+
+                    <strong id="words">
+                        0
+                    </strong>
+
+                    <span>
+                        Words
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span class="stat-icon">
+                    🎯
+                </span>
+
+                <div>
+
+                    <strong id="ocrConfidence">
+                        0%
+                    </strong>
+
+                    <span>
+                        OCR Confidence
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span class="stat-icon">
+                    #️⃣
+                </span>
+
+                <div>
+
+                    <strong id="numbers">
+                        0
+                    </strong>
+
+                    <span>
+                        Numbers
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span class="stat-icon">
+                    📝
+                </span>
+
+                <div>
+
+                    <strong id="characters">
+                        0
+                    </strong>
+
+                    <span>
+                        Characters
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span class="stat-icon">
+                    ✓
+                </span>
+
+                <div>
+
+                    <strong id="highConfidence">
+                        0
+                    </strong>
+
+                    <span>
+                        High Confidence
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span class="stat-icon">
+                    ⚠
+                </span>
+
+                <div>
+
+                    <strong id="lowConfidence">
+                        0
+                    </strong>
+
+                    <span>
+                        Low Confidence
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- EXTRACTED TEXT -->
+
+        <div class="text-section">
+
+            <h3>
+                Extracted Text
+            </h3>
+
+            <div
+                id="extractedText"
+                class="extracted-text"
+            >
+                No text detected.
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================
+         DISCLAIMER
+    =================================== -->
+
+    <section class="disclaimer">
+
+        <strong>
+            ⚠ Important Notice
+        </strong>
+
+        <p>
+
+            This prototype provides an AI-based
+            prediction and is intended for research
+            and demonstration purposes. It is not
+            legal proof of certificate authenticity.
+
+        </p>
+
+    </section>
+
+
+</main>
+
+
+
+<footer>
+
+    <p>
+        © 2026 Fake Degree Detection • AI Document Analysis Prototype
+    </p>
+
+</footer>
+
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+# Virtual environments
+venv/
+venv314/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Dataset
+dataset/
+
+# Uploaded certificates
+uploads/
+
+# Generated outputs
+output/
+
+# Test images
+images/
+doc_sample.png
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
